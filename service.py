@@ -1919,13 +1919,17 @@ class GamePlatform:
                     raise ConflictError("Account changed. Verify the login again.")
                 # A real code has now verified the inbox, even for a login
                 # originally provisioned by an organizer invitation.
-                if any(a.provider_profile for a in user.linked_accounts):
-                    user = replace(user, linked_accounts=tuple(
-                        replace(a, provider_profile={}) for a in user.linked_accounts))
+                links = tuple(
+                    replace(a, provider_profile={"email_verified": True})
+                    if a.kind == "club_email" and a.identifier == identifier else a
+                    for a in user.linked_accounts)
+                if links != user.linked_accounts:
+                    user = replace(user, linked_accounts=links)
                     self._store.put_user(user)
                 return user
             now = self._clock()
-            link = LinkedAccount(kind="club_email", identifier=identifier, linked_at=now)
+            link = LinkedAccount(kind="club_email", identifier=identifier, linked_at=now,
+                                 provider_profile={"email_verified": True})
             if guest:
                 if guest.linked_accounts:
                     raise ConflictError("Account changed. Verify the login again.")

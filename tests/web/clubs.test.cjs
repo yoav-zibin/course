@@ -9,15 +9,55 @@ function loadClubs(context) {
   return vm.runInContext(readFileSync(require.resolve('../../static/clubs/clubs.js'), 'utf8'), context);
 }
 
-async function clubsContext() {
+async function clubsContext(listeners = {}, nodes = {}) {
   const context = vm.createContext({
     location: {pathname:'/clubs', hash:''}, URLSearchParams, setInterval() {},
     window: {addEventListener() {}, BuildPlayStorage:{getItem:async () => null}},
-    document: {addEventListener() {}, querySelector:() => ({addEventListener() {}})},
+    document: {addEventListener(name, handler) { listeners[name]=handler; },
+      querySelector:selector => nodes[selector] ?? {addEventListener() {}}},
   });
   await loadClubs(context);
   return context;
 }
+
+test('a Clubs chooser never confirms a different address after a late signup preview', async () => {
+  const listeners = {}, panel = {dataset:{}, querySelector:()=>null};
+  const modal = {addEventListener() {}, showModal() { this.open=true; }};
+  const feedback = {scrollIntoView() {}};
+  const context = await clubsContext(listeners, {'#panel':panel, '#dialog':modal, '#feedback':feedback});
+  context.document.cookie='bp-browser=fixture';
+  context.document.querySelectorAll=()=>[];
+  context.window.matchMedia=()=>({matches:false});
+  context.AbortSignal=AbortSignal;
+  context.window.BuildPlayStorage.getItem=async key=>key==='game-platform.current-account.v1'?'selected':null;
+  const confirmations=[];
+  let preview=Promise.resolve('first@example.test');
+  context.fetch=async (_url,init)=>{
+    const body=JSON.parse(init.body);
+    if (body.confirm) confirmations.push(body.confirm);
+    return Response.json(body.confirm ? null : {login:await preview});
+  };
+  await context.refresh();
+  let finish;
+  preview=new Promise(resolve=>{finish=resolve;});
+  const refresh=context.refresh();
+  await context.accountDialog();
+  assert.match(panel.innerHTML,/Use first@example\.test/);
+  finish('second@example.test');
+  await refresh;
+  const clickOffer=async ()=>{
+    const id=panel.innerHTML.match(/data-action="use_regular" data-id="([^"]*)"/)[1].replaceAll('&quot;','"');
+    listeners.click({target:{closest:()=>({dataset:{action:'use_regular',id}})}});
+    await new Promise(resolve=>setImmediate(resolve));
+  };
+  await clickOffer();
+  assert.deepEqual(confirmations,[]);
+  assert.match(feedback.textContent,/Account changed/);
+  await context.accountDialog();
+  assert.match(panel.innerHTML,/Use second@example\.test/);
+  await clickOffer();
+  assert.deepEqual(confirmations,['second@example.test']);
+});
 
 test('club timestamps use compact local labels for Unix seconds and ISO dates', async () => {
   const context = await clubsContext();

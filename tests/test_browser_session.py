@@ -131,6 +131,7 @@ def test_browser_signup_requires_consent_and_only_creates_a_separate_login(from_
     assert account["linked_accounts"][0]["kind"] == target_kind
     assert client.post(path, json=body).json() is None
     target = api.platform.get_user(account["user_id"])
+    assert account["tokens_credited"] == account["token_credit_total"] == target.token_balance == (10 if from_club else 0)
     assert not target.replaced_user_ids and not target.friend_ids
     save(target, not from_club)
     regular, club = (target, source) if from_club else (source, target)
@@ -156,6 +157,26 @@ def test_only_independently_verified_addresses_can_be_used_for_signup():
     assert verified_email(replace(user, linked_accounts=(verified,))) == address
     invitation = replace(login, kind="club_email", identifier=address, provider_profile={"invitation_only": True})
     assert verified_email(replace(user, account_type="club", linked_accounts=(invitation,))) is None
+
+
+@pytest.mark.parametrize("query", [False, True])
+@pytest.mark.parametrize("legacy", [False, True])
+def test_club_invitation_needs_independent_inbox_verification_for_regular_signup(query, legacy):
+    from game_platform.browser_session import verified_email
+    from game_platform.models import LinkedAccount
+    from game_platform.tests.test_clubs import scoped_api
+
+    api = scoped_api(query)
+    email = "organizer@example.test"
+    link = LinkedAccount(kind="club_email", identifier=email, linked_at=api.platform.now(),
+                         provider_profile={} if legacy else {"invitation_only": True})
+    owner = api.platform.create_user(account_type="club", display_name="Organizer", email=email,
+                                     linked_accounts=(link,))
+    assert verified_email(api.platform.get_user(owner.id)) is None
+    challenge, code, _ = api.platform.start_verification(kind="club_email", identifier=email)
+    result = api.ok("POST", "/api/clubs/auth/email/verify", json={"verification_id": challenge, "code": code})
+    assert result["user_id"] == owner.id
+    assert verified_email(api.platform.get_user(owner.id)) == email
 
 
 @pytest.mark.parametrize("query", [False, True])

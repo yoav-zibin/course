@@ -239,7 +239,7 @@ function profile(p={}) {
 }
 function guest() {
   const choice=signup ? hint('Create a separate Clubs account using your verified BuildPlay login. Your games stay separate.')+
-    btn('Use '+signup.login,'use_regular') : '';
+    btn('Use '+signup.login,'use_regular',JSON.stringify(signup)) : '';
   return choice + form('guest',input('Display name','display_name',30,'','required autocomplete="nickname"') +
     hint('This Clubs guest stays on this browser. Add email later to play on other devices.'),'Continue as guest') +
     btn('Sign in with email','email','','quiet');
@@ -536,7 +536,9 @@ async function refresh({quiet=false, keepPlayDraft=false, background=quiet}={}) 
   const current=++sequence, requestedTab=tab;
   let active=await login();
   if (!active && current===sequence) {
-    signup=await signupOffer();
+    const offer=await signupOffer();
+    if (current!==sequence) return;
+    signup=offer;
     active=await login();
   }
   const changed=account?.id!==active?.id;
@@ -856,8 +858,11 @@ document.addEventListener('click',event=>{
     if (action==='account') return accountDialog();
     if (action==='email') return emailDialog();
     if (action==='use_regular') {
+      // A focus refresh can finish after the chooser opened. Consent is
+      // tied to the selection and address on that specific button.
       const offer=signup;
-      if (!offer || await login() || await storage.getItem('game-platform.current-account.v1')!==offer.selected)
+      if (!offer || id!==JSON.stringify(offer) || await login() ||
+          await storage.getItem('game-platform.current-account.v1')!==offer.selected)
         throw Error('Account changed. Reload to continue.');
       const creating=!!panel.querySelector('form')?.dataset.creating;
       const result=await session('club-signup',{selected:offer.selected,confirm:offer.login});

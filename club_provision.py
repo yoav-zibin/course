@@ -19,7 +19,10 @@ def provision_next(platform, slug):
     uid = pending[0]["uid"]
     source = platform.get_user(uid)
     require(source.account_type == "regular" and slug in clubs.mine(store, source), "Membership changed.")
-    require(source.id == uid and not source.deletion_requested_at and not source.deletion_scheduled_at,
+    # Merges move boards to the survivor but leave membership indexes under
+    # the original IDs. Require the survivor to own this exact legacy row.
+    source_ids = {source.id, *source.replaced_user_ids}
+    require(uid in source_ids and not source.deletion_requested_at and not source.deletion_scheduled_at,
             "Account changed.")
     if source.is_tester:
         review, = source.linked_accounts
@@ -29,7 +32,8 @@ def provision_next(platform, slug):
     else:
         email = verified_email(source) or ""
         require(email, "No verified email for this membership.")
-        link = LinkedAccount(kind="club_email", identifier=email, linked_at=platform.now())
+        link = LinkedAccount(kind="club_email", identifier=email, linked_at=platform.now(),
+                             provider_profile={"email_verified": True})
     require(not platform._find_by_linked_account(link.kind, link.identifier), "Clubs login already in use.")
     own = {"entries": {}}
     changed = {}
@@ -53,7 +57,7 @@ def provision_next(platform, slug):
     for slug, entry in own["entries"].items():
         changed[slug]["members"][entry["member"]].update(uid=target.id, account_type="club")
     for match in matches:
-        _move_seat(platform, match, source.id, target.id)
+        _move_seat(platform, match, source_ids, target.id)
     for club in changed.values():
         clubs.save(store, club)
         if club["events"] and getattr(store, "scalable", False):
@@ -70,12 +74,12 @@ def provision_next(platform, slug):
     return {"provisioned": 1}
 
 
-def _move_seat(platform, match, source, target):
+def _move_seat(platform, match, source_ids, target):
     store = platform._store
     scalable = getattr(store, "scalable", False)
     moves = []
     for i, move in enumerate(match.moves):
-        if move.made_by_user_id == source:
+        if move.made_by_user_id in source_ids:
             move = replace(move, made_by_user_id=target)
             if scalable:
                 ref = store.ref("matches", match.id).collection("moves").document(f"{i:012}")
@@ -83,7 +87,7 @@ def _move_seat(platform, match, source, target):
         moves.append(move)
 
     def moved(uid):
-        return target if uid == source else uid
+        return target if uid in source_ids else uid
 
     updated = replace(match, owner_user_id=moved(match.owner_user_id),
                       seats=tuple(replace(s, user_id=moved(s.user_id)) for s in match.seats),
@@ -93,7 +97,7 @@ def _move_seat(platform, match, source, target):
     store.put_match(updated)
     if match.invite_code:
         invite = store.get_invite(match.invite_code)
-        if invite and invite.match_id == match.id and invite.created_by_user_id == source:
+        if invite and invite.match_id == match.id and invite.created_by_user_id in source_ids:
             store.put_invite(replace(invite, created_by_user_id=target))
     if scalable:
         # A later regular-account purge must not delete the transferred board.

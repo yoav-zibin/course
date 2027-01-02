@@ -172,7 +172,11 @@ def verified_email(user):
     candidates = []
     for link in user.linked_accounts:
         profile = link.provider_profile
-        if link.kind in ("email", "club_email") and not profile.get("invitation_only"):
+        # Older organizer invitations created plain club_email links. Only
+        # positive proof distinguishes a verified inbox from those claims.
+        if profile.get("invitation_only"):
+            continue
+        if link.kind == "email" or (link.kind == "club_email" and profile.get("email_verified") is True):
             candidates.insert(0, link.identifier)
         elif link.kind in ("google", "apple") and profile.get("email_verified") in (True, "true"):
             candidates.append(profile.get("email"))
@@ -227,7 +231,9 @@ def _resume_club(platform, user, browser):
 
 
 def _signup(platform, browser, body, source_type):
+    from game_platform.api import _login_success
     from game_platform.clubs import atomic
+    from game_platform.models import User
 
     def provision():
         selected = _selected(platform, browser, source_type)
@@ -252,9 +258,12 @@ def _signup(platform, browser, body, source_type):
             return None
         user, _ = platform.login_with_linked_account(kind=kind, identifier=email, email=email,
                                                       display_name=source.display_name)
-        return {"account": AuthResponse.of(user)}
+        assert isinstance(user, User)
+        return user
 
-    return atomic(platform, provision)
+    # The query store records the login credit only after the transaction commits.
+    result = atomic(platform, provision)
+    return {"account": _login_success(result, None)} if isinstance(result, User) else result
 
 
 @router.post("/club-signup")

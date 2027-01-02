@@ -672,7 +672,8 @@ def test_club_email_is_a_separate_identity_and_challenge(query):
 
 
 @pytest.mark.parametrize("query", [False, True])
-def test_existing_memberships_get_separate_club_ids_without_user_action(query):
+@pytest.mark.parametrize("merged", [False, True])
+def test_existing_memberships_get_separate_club_ids_without_user_action(query, merged):
     from dataclasses import replace
     from game_platform.models import LinkedAccount
 
@@ -691,6 +692,19 @@ def test_existing_memberships_get_separate_club_ids_without_user_action(query):
     club = clubs.lookup(store, "game-night")
     club["members"][member].pop("account_type")
     clubs.save(store, club)
+    regular = owner
+    if merged:
+        # A merge rewrites the board but leaves the legacy membership under
+        # the original login. Provisioning must resolve both to one seat.
+        if query:
+            db = cast(Any, store)
+            db.raw_put(db.collection("meta").document("account_lookups"), {"ready": True})
+        survivor = api.platform.create_user(display_name="Survivor", linked_accounts=(
+            LinkedAccount(kind="google", identifier="subject", linked_at=api.platform.now()),))
+        regular = survivor.id
+        assert api.ok("POST", f"/users/{owner}/merge", as_user=owner, json={
+            "into_user_id": regular, "into_password": survivor.password})["id"] == regular
+        assert clubs.lookup(store, "game-night")["members"][member]["uid"] == owner
     assert api.request("GET", PATH, as_user=owner).status_code == 403
     assert api.request("GET", "/matches/"+mid, as_user=owner).status_code == 404
     # A reserved host seat is not a regular lobby, even after play starts.
@@ -701,7 +715,7 @@ def test_existing_memberships_get_separate_club_ids_without_user_action(query):
     assert api.client.post(path).status_code == 401
     assert api.ok("POST", path) == {"provisioned": 1}
     new = clubs.lookup(store, "game-night")["members"][member]["uid"]
-    assert new and new != owner
+    assert new and new not in (owner, regular)
     assert api.ok("POST", path) == {"provisioned": 0}
     target = api.platform.get_user(new)
     assert target.account_type == "club" and target.password != old.password
@@ -709,12 +723,16 @@ def test_existing_memberships_get_separate_club_ids_without_user_action(query):
     assert read(api, new)["member"] == member and read(api, new)["role"] == "owner"
     assert not clubs.mine(store, api.platform.get_user(owner))
     assert api.ok("GET", "/matches", as_user=owner) == []
-    assert api.ok("GET", "/auth/me", as_user=owner)["user_id"] == owner
+    assert api.ok("GET", "/auth/me", as_user=owner)["user_id"] == regular
     assert api.platform.get_user(new).replaced_user_ids == ()
     assert api.ok("GET", "/matches/"+mid, as_user=new)["owner_user_id"] == new
     assert api.request("GET", "/matches/"+mid, as_user=owner).status_code == 404
     match = store.get_match(mid)
     assert match and match.moves[0].made_by_user_id == new
+    if query:
+        db = cast(Any, store)
+        header = db.raw_get(db.ref("matches", mid))
+        assert set(header["historical_participants"]) == {new, bob}
 
 
 def test_provisioned_review_members_keep_their_club_only_roles(api, monkeypatch):
