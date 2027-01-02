@@ -15,6 +15,7 @@ from game_platform.query_store import retry_transaction
 
 
 LEASE_SECONDS = 480
+POINTER_RECHECK_SECONDS = 60
 LEASE_ALERT_GRACE = 60
 QUEUE_ALERT_SECONDS = 3600
 
@@ -302,11 +303,17 @@ class ReportBuild:
                     now = time.time()
                     # Always check cancellation and ownership. A long match
                     # needs only a periodic renewal for an unchanged submission.
-                    if (stage == previous == "play_tests" and active["lease_until"] > now + LEASE_SECONDS - 30
+                    if (not changes.get("pointer_wait") and stage == previous == "play_tests"
+                            and active["lease_until"] > now + LEASE_SECONDS - 30
                             and all(active.get(k) == v for k, v in changes.items())):
                         return previous
-                    self.store.raw_put(job, {**active, **changes, "stage": stage,
-                                            "lease_until": now + LEASE_SECONDS, "updated_at": now})
+                    updated = {**active, **changes, "stage": stage, "updated_at": now}
+                    if changes.get("pointer_wait"):
+                        updated.pop("lease")
+                        updated["lease_until"] = now + POINTER_RECHECK_SECONDS
+                    else:
+                        updated["lease_until"] = now + LEASE_SECONDS
+                    self.store.raw_put(job, updated)
                 else:
                     result = {"stage": stage, "message": message[:4000], "version": row["report_version"],
                               "proposal": changes.get("proposal"), "links": links or [],

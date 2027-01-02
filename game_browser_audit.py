@@ -51,12 +51,16 @@ def enqueue(store, row, *, body, version, runtime_schemas, pointer_scenarios=Non
 
 def evidence(store, row, *, game_id, version=None):
     job = store.raw_get(audit_ref(store, row["id"])) if row else None
-    if (not job or job["game_id"] != game_id
+    if (not job or job["game_id"] != game_id or job["submission_id"] != row["id"]
+            or (row.get("pointer_scenarios_required") and (
+                "pointer_plan" not in job or job["inputs_hash"] != row["inputs_hash"]
+                or job["version"] != row["target_revision"][0] + 1))
             or (version is not None and job["version"] != version)):
         return {"state": "missing"}
     plan = {"pointer_scenarios": json.loads(job["pointer_plan"])} if "pointer_plan" in job else {}
     if job["kind"] in {PENDING, POINTER_PENDING}:
-        return {"state": "pending", "submission_id": row["id"], **plan}
+        dispatch = {"worker_run": job.get("worker_run")} if plan else {}
+        return {"state": "pending", "submission_id": row["id"], **dispatch, **plan}
     return {"state": job["state"], "submission_id": row["id"],
             **plan, "run_id": job["run_id"], **json.loads(job["report"])}
 
@@ -288,10 +292,23 @@ def make_router(platform_dependency, require_local):
         kinds = ([POINTER_PENDING] if request.app.state.pointer_audit_enabled else []) + (
             [PENDING] if request.app.state.browser_audit_enabled and not pointer_only else [])
         now = time.time()
-        jobs = [job["submission_id"] for kind in kinds
-                for doc in store._query(game_traces.TRACE_KIND, (("kind", "==", kind),), limit=limit)
-                if available(job := doc.to_dict(), now)]
-        return {"submissions": jobs[:limit]}
+        jobs = []
+        for kind in kinds:
+            after = None
+            while len(jobs) < limit:
+                page = store._query(game_traces.TRACE_KIND, (("kind", "==", kind),), limit=limit, after=after)
+                for doc in page:
+                    job = doc.to_dict()
+                    if pointer_only and job.get("worker_run") == run_id:
+                        continue
+                    if available(job, now):
+                        jobs.append(job["submission_id"])
+                        if len(jobs) == limit:
+                            break
+                if len(page) < limit:
+                    break
+                after = page[-1].id
+        return {"submissions": jobs}
 
     @router.get("/jobs/{submission_id}")
     def job(submission_id: str, request: Request, platform=Depends(platform_dependency),
@@ -300,6 +317,13 @@ def make_router(platform_dependency, require_local):
         row = store.raw_get(audit_ref(store, submission_id))
         if not row or not job_enabled(request, row) or not available(row, time.time()):
             raise HTTPException(404, "No available browser audit")
+        if row.get("kind") == POINTER_PENDING and row.get("worker_run") != run_id:
+            with store.atomic():
+                ref = audit_ref(store, submission_id)
+                row = store.raw_get(ref)
+                if not row or row.get("kind") != POINTER_PENDING or not available(row, time.time()):
+                    raise HTTPException(404, "No available browser audit")
+                store.raw_put(ref, {**row, "worker_run": run_id})
         return candidate(store, row)
 
     @router.put("/jobs/{submission_id}", status_code=204)

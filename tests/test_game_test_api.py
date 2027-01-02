@@ -845,15 +845,15 @@ def test_creating_game_does_not_queue_or_require_browser_chaos(api):
     assert published['status'] == 'published'
 
 
-def test_requested_pointer_scenarios_gate_only_the_bound_deferred_edit(api, monkeypatch):
-    from game_platform import agent_import, game_browser_audit as browser, ui_authoring
+@pytest.fixture
+def pointer_edit(api, monkeypatch):
+    from game_platform import agent_import
 
     monkeypatch.setattr(agent_import, "verify_submission", lambda body, **kw:
                         agent_import.prepare(body, changed_fields=kw.get("changed_fields") or set()))
     app = api.client.app
     app.state.pointer_audit_enabled = True
     platform = app.state.platform
-    store = platform._store
     original = agent_import.GameImport.model_validate({
         **BODY, "allowed_player_counts": [2], "supported_match_kinds": ["multiplayer"],
     })
@@ -866,6 +866,16 @@ def test_requested_pointer_scenarios_gate_only_the_bound_deferred_edit(api, monk
     body, _ = agent_import.merge_update(game, patch)
     scenarios = [{"steps": [{"seat": 0, "label": "Empty slot", "x": 0.5, "y": 0.5,
                             "outcome": "move", "move": {"add": 1}}]}]
+    return game, body, scenarios
+
+
+def test_requested_pointer_scenarios_gate_only_the_bound_deferred_edit(api, pointer_edit):
+    from game_platform import game_browser_audit as browser, ui_authoring
+
+    game, body, scenarios = pointer_edit
+    app = api.client.app
+    platform = app.state.platform
+    store = platform._store
     payload = {"game_name": body.name, "body": body.model_dump(),
                "defer_publication": True, "pointer_scenarios": scenarios}
     legacy = gt.record_submission(store, game_name=body.name, body_dict=body.model_dump(),
@@ -897,6 +907,7 @@ def test_requested_pointer_scenarios_gate_only_the_bound_deferred_edit(api, monk
         assert denied.status_code == 409 and "pointer scenarios" in denied.json()["detail"]
         report = {"inputs_hash": receipt["inputs_hash"], "seed": browser.SEED, "runs": [], "replays": []}
         assert api.client.put(job_path, json=report).status_code == 422
+        assert api.client.put(job_path, json={**report, "inputs_hash": "0" * 64}).status_code == 409
         report["pointer_runs"] = [
             {"project": project, "scenario": 0, "error": None if passes else "Occluded",
              "points": [{"step": 0, "point": [30, 20], "hit": passes, "passed": passes}]}
@@ -909,6 +920,99 @@ def test_requested_pointer_scenarios_gate_only_the_bound_deferred_edit(api, monk
             assert platform.find_game_by_id(game.id).description == body.description
         else:
             assert api.request("POST", publish, json=binding).status_code == 409
+
+
+@pytest.mark.parametrize("outcome", ["passed", "missing_worker", "stalled_worker", "stale"])
+def test_build_waits_for_pointer_worker_without_reauthoring(api, pointer_edit, monkeypatch, outcome):
+    from game_platform import game_browser_audit as browser, game_builder, report_build, ui_authoring
+
+    game, body, scenarios = pointer_edit
+    app = api.client.app
+    platform = app.state.platform
+    store = platform._store
+    jobs = report_build.ReportBuild(store)
+    owner = api.new_user("Builder")
+    identifier = api.ok("POST", "/bug-reports", as_user=owner, json={"text": "Correct the description."})["id"]
+    version = store.get_bug_report(identifier)["updated_at"]
+    assert jobs.poll(identifier, version)["stage"] == "running"
+    agent = game_builder.BuildAgent("builder", "http://127.0.0.1")
+    monkeypatch.setattr(store, "builder_games", lambda: {game.id: game})
+    monkeypatch.setattr(agent, "review", lambda *args: {"outcome": "edit", "matches": [game.id]})
+    monkeypatch.setattr(gt, "run_server_checks_subprocess", lambda *args, **kwargs: {"passed": True})
+    monkeypatch.setattr(game_builder, "CANDIDATE_TESTS", 1)
+    authored, reviewed, staged = [], [], []
+
+    def respond(instructions, prompt, *, call_tool, **kwargs):
+        authored.append(True)
+        call_tool("save_game_draft", {"fields": {"description": body.description}})
+        result = call_tool("test_game_draft", {"pointer_scenarios": scenarios})
+        pytest.fail(f"Returned to the author instead of suspending: {result}")
+
+    def play(store, submission, body, payload, **kwargs):
+        store.raw_put(ui_authoring.progress_ref(store, submission["id"]), {"complete": True})
+        return {}, {"status": "complete", "completed": []}
+
+    def review(team, candidate, play, *, revision):
+        assert revision and play["pointer_audit"]["state"] == "passed"
+        reviewed.append(play["submission_id"])
+        team.authorized = game_builder.digest(candidate)
+
+    def request(path, *, body):
+        result = api.ok("POST", path, json=body)
+        if path == "/game-test/submissions":
+            staged.append(result["submission_id"])
+        return result
+
+    monkeypatch.setattr(agent, "respond", respond)
+    monkeypatch.setattr(agent, "game_api", request)
+    monkeypatch.setattr(ui_authoring, "play", play)
+    monkeypatch.setattr(game_builder.BuildTeam, "review", review)
+    game_builder.run_turn(agent, platform, jobs, jobs.claim(identifier))
+    submission_id, = staged
+
+    def reclaim():
+        job = store.raw_get(jobs.ref(identifier))
+        assert job["submission_id"] == submission_id and not job.get("lease")
+        assert jobs.claim(identifier) is None
+        with monkeypatch.context() as clock:
+            clock.setattr(report_build.time, "time", lambda: job["lease_until"] + 1)
+            return jobs.claim(identifier)
+
+    game_builder.run_turn(agent, platform, jobs, reclaim())
+    assert not reviewed and authored == [True]
+    claimed = reclaim()
+    base = "/game-test/browser-audit"
+    app.dependency_overrides[browser.worker_identity] = lambda: "42"
+    assert api.client.get(base + "/queue?pointer_only=true").json()["submissions"] == staged
+    path = base + "/jobs/" + submission_id
+    if outcome != "missing_worker":
+        candidate = api.client.get(path).json()
+        assert candidate["pointer_scenarios"] == scenarios
+        assert api.client.get(base + "/queue?pointer_only=true").json()["submissions"] == []
+        app.dependency_overrides[browser.worker_identity] = lambda: "43"
+        assert api.client.get(base + "/queue?pointer_only=true").json()["submissions"] == staged
+        app.dependency_overrides[browser.worker_identity] = lambda: "42"
+    if outcome in {"missing_worker", "stalled_worker"}:
+        claimed["pointer_wait"]["deadline"] = 0
+    else:
+        report = {"inputs_hash": candidate["inputs_hash"], "seed": browser.SEED, "runs": [], "replays": [],
+                  "pointer_runs": [{"project": project, "scenario": 0,
+                                    "points": [{"step": 0, "point": [30, 20], "hit": True, "passed": True}]}
+                                   for project in ("chromium", "mobile")]}
+        assert api.client.put(path, json=report).status_code == 204
+        if outcome == "stale":
+            claimed["pointer_wait"]["inputs_hash"] = "0" * 64
+    game_builder.run_turn(agent, platform, jobs, claimed)
+    result = jobs.poll(identifier, version)
+    assert authored == [True] and staged == [submission_id]
+    if outcome == "passed":
+        assert reviewed == staged and result["stage"] == "ready", result
+        assert platform.find_game_by_id(game.id).description == body.description
+    else:
+        assert not reviewed and result["stage"] == "failed"
+        assert {"missing_worker": "No browser worker", "stalled_worker": "run 42",
+                "stale": "no longer matches"}[outcome] in result["message"]
+        assert platform.find_game_by_id(game.id).description == game.description
 
 
 @pytest.mark.parametrize("changed", [False, True])

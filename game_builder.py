@@ -40,7 +40,7 @@ from game_platform.game_builder_catalog import (
 )
 from game_platform.game_builder_responses import run_responses
 from game_platform.game_builder_codex import CREATION_SECONDS, CodexError, CodexInterrupted, ReviewTurn, run_codex
-from game_platform import agent_reference, game_builder_diagnostics as diagnostics
+from game_platform import agent_reference, game_builder_diagnostics as diagnostics, game_browser_audit, game_traces
 from game_platform import agent_scratch
 from game_platform.game_builder_javascript import MAX_SOURCE_BYTES
 from game_platform.game_builder_mechanics import MAX_MECHANICS
@@ -64,6 +64,7 @@ WATCHDOG_SECONDS = 60
 AUTHOR_SESSIONS = 3
 AUTHOR_PLAY_SESSIONS = 6
 CANDIDATE_TESTS = 6
+POINTER_WAIT_SECONDS = 3600
 RULE_ATTEMPTS = 8
 VISUAL_REVISIONS = 2
 MAX_PLANNED_PLAY_EVENTS = 512
@@ -602,12 +603,13 @@ TOOLS = [
          "Use seat 0 or 1, an exact English board button label and normalized coordinates (0.5,0.5 is center). "
          "Use outcome select for aria-selected without a move; for outcome move include the exact expected move "
          "object. Set up positions using preceding move steps. End each scenario with a move (max 8 steps). "
-         "Keep the same requirements when correcting the candidate; omit the list to reuse it.",
+         "Keep the same requirements when correcting the candidate; omit the list to reuse it. "
+         "After play completes Build waits for the browser automatically. Do not poll or resubmit.",
          {"pointer_scenarios": {"type": "array", "minItems": 1, "maxItems": 2,
                                 "items": {"type": "object", "additionalProperties": True}}},
          optional=("pointer_scenarios",)),
     tool("pointer_scenario_status", "Read the exact tested edit's desktop mouse and mobile web touch results. "
-         "After a pass, continue play_game to finish the existing review and publication flow."),
+         "Continue gameplay while pending; Build handles waiting after gameplay."),
 ]
 
 
@@ -812,6 +814,38 @@ def authored_display(raw):
 
 class Published(Exception):
     """End the turn as soon as the game API confirms publication."""
+
+
+class PointerPending(Exception):
+    """Release the author and continue the same tested submission on a later lease."""
+
+
+def resume_pointer_submission(store, row):
+    wait = row["pointer_wait"]
+    identifier = row["submission_id"]
+    submission = game_traces.submission_by_id(store, identifier)
+    if (row.get("read_only") or not row.get("game_id") or not submission
+            or not submission.get("pointer_scenarios_required") or not submission.get("defer_publication")
+            or submission.get("build_id") != row["id"] or submission.get("game_id") != row["game_id"]
+            or submission["inputs_hash"] != wait["inputs_hash"] or identifier != wait["submission_id"]):
+        raise BuildError("The saved pointer audit no longer matches this edit. Nothing was published.")
+    try:
+        game_traces._require_current_edit_base(store, submission, row["game_id"])
+    except ConflictError:
+        raise BuildError("The game changed during the pointer audit. Retest against the current version.") from None
+    audit = game_browser_audit.evidence(store, submission, game_id=row["game_id"])
+    if (audit["state"] not in {"passed", "failed", "pending"}
+            or digest(audit.get("pointer_scenarios")) != wait["plan_hash"]):
+        raise BuildError("The browser audit is missing or stale. Check the pointer queue before retrying.")
+    if audit["state"] == "pending":
+        if time.time() >= wait["deadline"]:
+            if audit.get("worker_run"):
+                raise BuildError("Pointer audit timed out after pickup. Check browser workflow run "
+                                 f"{audit['worker_run']} for runner or result upload failures.")
+            raise BuildError(f"No browser worker picked up the pointer audit within {POINTER_WAIT_SECONDS // 60} minutes. "
+                             "Check the Game submission browser audit schedule and queue dispatch.")
+        raise PointerPending(wait)
+    return submission
 
 
 class CreationExpired(Exception):
@@ -1679,11 +1713,6 @@ class BuildAgent:
                 # Scenario counts for smaller checklists require a submission.
                 defer = check_play_size and len(team.plan["mechanics"]) >= 12
                 report = None if defer else read_play()
-                if pointer_scenarios and report and report["status"] == "review":
-                    audit = self.game_api("/game-test/server-check", body={**tested, "pointer_status": True})
-                    report["pointer_audit"] = audit
-                    if audit["state"] != "passed":
-                        return report
                 if (defer or report["status"] == "review" or
                         (check_play_size and report["status"] == "playing" and report.get("scenario_count", 0) >= 12)):
                     fingerprint = digest(candidate)
@@ -1708,7 +1737,29 @@ class BuildAgent:
                         return report.get("completed")
 
                     if report is not None and report["status"] == "review":
-                        verify_play()
+                        binding = verify_play()
+                        if pointer_scenarios:
+                            audit = self.game_api("/game-test/server-check", body={**tested, "pointer_status": True})
+                            if (audit.get("submission_id") != binding["submission_id"]
+                                    or audit.get("pointer_scenarios") != pointer_scenarios):
+                                raise ReviewFailed("Missing or stale pointer evidence. Check browser worker dispatch.")
+                            if audit["state"] == "pending":
+                                checkpoint = {
+                                    "draft": draft, "original_hash": team.revision["original_hash"],
+                                    "plan": team.plan, "cases": team.cases, "prior_findings": team.prior_findings,
+                                    "reviews": team.reviews, "repairs": team.repairs, "count": team.count,
+                                    "rejected": list(team.rejected.items()), "pending_tests": team.pending_tests,
+                                    "attempts": attempts, "rehearsals": rehearsals,
+                                    "walk_regressions": walk_regressions, "rehearsal_regressions": rehearsal_regressions,
+                                    "pointer_scenarios": pointer_scenarios,
+                                }
+                                record_revision_evidence(platform._store, binding, row["id"], checkpoint,
+                                                         kind="pointer_checkpoint")
+                                raise PointerPending({**binding, "plan_hash": digest(pointer_scenarios),
+                                                      "deadline": time.time() + POINTER_WAIT_SECONDS})
+                            report["pointer_audit"] = audit
+                            if audit["state"] != "passed":
+                                return report
                         if collecting:
                             return report
                     try:
@@ -2252,6 +2303,32 @@ class BuildAgent:
 
         try:
             session_start_events = 0
+            if row.get("pointer_wait"):
+                submission = row["pointer_submission"]
+                saved = game_traces.pointer_checkpoint(platform._store, submission)
+                candidate = game_traces.load_submission_body(platform._store, submission)
+                target = platform.find_game_by_id(game_id)
+                if not target:
+                    raise BuildError("The original game is no longer available.")
+                original, _ = merge_update(target, GameUpdate())
+                if (digest(original.model_dump()) != saved["original_hash"]
+                        or digest(saved["pointer_scenarios"]) != row["pointer_wait"]["plan_hash"]):
+                    raise BuildError("The edit base or pointer plan changed while awaiting the browser audit.")
+                team.set_revision(original.model_dump(), candidate, delegated=delegated)
+                if saved["plan"]:
+                    team.lock(saved["plan"])
+                team.cases, team.prior_findings = saved["cases"], saved["prior_findings"]
+                team.reviews, team.repairs, team.count = saved["reviews"], saved["repairs"], saved["count"]
+                team.rejected = {tuple(key): reason for key, reason in saved["rejected"]}
+                team.pending_tests = saved["pending_tests"]
+                attempts, rehearsals = saved["attempts"], saved["rehearsals"]
+                walk_regressions, rehearsal_regressions = saved["walk_regressions"], saved["rehearsal_regressions"]
+                draft, pointer_scenarios = saved["draft"], saved["pointer_scenarios"]
+                tested = {"submission_id": submission["id"]}
+                result = dispatch_tool("play_game", {})
+                stage("refining", pointer_wait=None)
+                context["resumed_edit"] = {"saved_fields": sorted(draft), "locked_plan": team.plan,
+                                           "validation": result.get("pointer_audit", result.get("error"))}
             advance_stage, review_repair, current_stage_fields = build_stages()
             pending_stage = None
 
@@ -2445,11 +2522,34 @@ def run_turn(agent, platform, store, row, *, usage=None):
                     fields.update(error_module=module, error_line=line)
         trace_build(row, "failed", stage=previous_stage, phase=phase, **fields)
 
+    def author_turn(catalog_review=None):
+        nonlocal phase
+        if usage is not None and agent.usage_context is not None:
+            agent.usage_context = replace(agent.usage_context, activity="game authoring")
+        phase = "author"
+        reply = agent.author(row, messages, platform, stage, published, catalog_review=catalog_review)
+        phase = "save_author_result"
+        if store.stage(row) == "ready":
+            stage_name = "ready"
+        elif reply["outcome"] == "clarification":
+            stage_name = "awaiting_reply"
+        elif row["game_id"] and reply["outcome"] == "answered":
+            stage_name = "answered"
+        elif reply["outcome"] == "incomplete":
+            failed(reply["message"])
+            return
+        else:
+            raise BuildError("The build ended before the game was published. Ask the builder to continue.")
+        stage(stage_name, message=reply["message"])
+
     try:
         if row["stage"] == "ready":
             # The game committed before an interrupted worker saved the reply.
             stage("ready", message="Your game is ready. Keep chatting here to revise it.")
             return
+        if row.get("pointer_wait"):
+            phase = "pointer_audit"
+            row = {**row, "pointer_submission": resume_pointer_submission(platform._store, row)}
         messages = store.messages(row)
         if isinstance(agent, BuildAgent):
             agent = copy(agent)
@@ -2458,6 +2558,9 @@ def run_turn(agent, platform, store, row, *, usage=None):
             if not isinstance(agent, BuildAgent):
                 agent = copy(agent)
             agent.usage_context = context
+        if row.get("pointer_wait"):
+            agent.catalog.update(platform._store.builder_games())
+            return author_turn()
         catalog_review = None
         if not row["game_id"]:
             # A worker can lose the response after play has already published.
@@ -2520,23 +2623,10 @@ def run_turn(agent, platform, store, row, *, usage=None):
         row = {**row, "game_id": target, "title": title}
         stage("designing", game_id=target, title=title, submission_id=None,
               draft_name=None if target else title)
-        if usage is not None and agent.usage_context is not None:
-            agent.usage_context = replace(agent.usage_context, activity="game authoring")
-        phase = "author"
-        reply = agent.author(row, messages, platform, stage, published, catalog_review=catalog_review)
-        phase = "save_author_result"
-        if store.stage(row) == "ready":
-            stage_name = "ready"
-        elif reply["outcome"] == "clarification":
-            stage_name = "awaiting_reply"
-        elif row["game_id"] and reply["outcome"] == "answered":
-            stage_name = "answered"
-        elif reply["outcome"] == "incomplete":
-            failed(reply["message"])
-            return
-        else:
-            raise BuildError("The build ended before the game was published. Ask the builder to continue.")
-        stage(stage_name, message=reply["message"])
+        author_turn(catalog_review)
+    except PointerPending as exc:
+        wait, = exc.args
+        stage("play_tests", submission_id=wait["submission_id"], pointer_wait=wait)
     except PlatformProposal as exc:
         stage("proposal", message="Platform change proposed.", proposal=exc.proposal)
     except GameApproval as exc:

@@ -555,8 +555,8 @@ def _read_chunks(store, doc_ref, count):
 
 
 def record_revision_evidence(store, binding, build_id, evidence, *,
-                             kind: Literal["revision_evidence", "revision_previews"] = "revision_evidence"):
-    """Keep approved synthetic evidence private and tied to the reviewed submission."""
+                             kind: Literal["revision_evidence", "revision_previews", "pointer_checkpoint"] = "revision_evidence"):
+    """Keep synthetic evidence and pre-review checkpoints private and bound to the submission."""
     submission_id = binding["submission_id"]
     with store.atomic():
         row = submission_by_id(store, submission_id)
@@ -568,6 +568,15 @@ def record_revision_evidence(store, binding, build_id, evidence, *,
         store.raw_put(ref, {"kind": kind, "game_id": row["game_id"],
                             "submission_id": submission_id, "inputs_hash": row["inputs_hash"],
                             "chunks": chunks, "created_at": _now()})
+
+
+def pointer_checkpoint(store, submission):
+    ref = store.ref(TRACE_KIND, "pointer-checkpoint:" + submission["id"])
+    saved = store.raw_get(ref)
+    if (not saved or saved.get("submission_id") != submission["id"]
+            or saved.get("inputs_hash") != submission["inputs_hash"]):
+        raise ValueError("The pointer checkpoint no longer matches this submission")
+    return json.loads(_read_chunks(store, ref, saved["chunks"]))
 
 
 def _session_ref(store, session_id):
@@ -1241,6 +1250,9 @@ def make_router(platform_dependency, require_local):
         A select step requires an unselected control to become selected without a move; a move step requires the
         supplied move and the resulting move count rendered by both clients. A blocked point fails, with no fallback.
         Poll POST /game-test/server-check with submission_id and pointer_status: true for the two browser results.
+        The scheduled browser workflow dispatches queued checks. Pending status includes worker_run after pickup.
+        Build saves completed play while pending and resumes independent review automatically on a matching pass.
+        Do not stage another copy while waiting. After an hour Build distinguishes missing pickup from a stalled run.
         The same submission must pass before deferred publication; existing server, play and review checks still apply.
         """
         store = store_of(platform)
