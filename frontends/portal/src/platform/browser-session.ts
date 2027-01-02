@@ -1,4 +1,4 @@
-import {getItem} from './storage';
+import {getItem,setItem} from './storage';
 import type {Account} from '../core/types';
 
 // Only this same-origin endpoint accepts the HttpOnly recovery cookie. The
@@ -75,7 +75,14 @@ export async function backUpLogin(account: Account, base?: string, switching = f
       if ((current && current !== account.id) || cookie.read() !== binding) return;
       try {
         const {status, data} = await request('save', {'X-User-Id': account.id, 'X-User-Password': account.password});
-        if (cookie.read() !== binding || data?.saved === true) return;
+        if (cookie.read() !== binding) return;
+        if (data?.saved === true) {
+          if (data.initial_club && await getItem('buildplay.clubs.accounts.v1') == null) {
+            await setItem('buildplay.clubs.pending.v1', account.id);
+            window.dispatchEvent(new Event('buildplay-club-ready'));
+          }
+          return;
+        }
         return {reason: status >= 400 ? 'http' : 'invalid_response', status};
       } catch (error) {
         if (cookie.read() !== binding) return;

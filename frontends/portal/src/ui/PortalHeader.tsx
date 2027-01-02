@@ -169,12 +169,19 @@ function ClubLinks(){
   const [available,setAvailable]=useState(false);
   useEffect(()=>{
     let active=true;
-    const read=()=>{void getItem('buildplay.clubs.available').then(value=>{
-      if(active)setAvailable(value==='1');
+    const read=()=>{void Promise.all([getItem('buildplay.clubs.available'),
+      getItem('buildplay.clubs.pending.v1'), getItem('game-platform.current-account.v1')
+    ]).then(([value,pending,selected])=>{
+      if(active)setAvailable(value==='1'||Boolean(pending&&pending===selected));
     }).catch(()=>{});};
     read();
     window.addEventListener('storage',read);
-    return ()=>{active=false;window.removeEventListener('storage',read);};
+    window.addEventListener('buildplay-club-ready',read);
+    return ()=>{
+      active=false;
+      window.removeEventListener('storage',read);
+      window.removeEventListener('buildplay-club-ready',read);
+    };
   },[]);
   return available?<Pressable accessibilityRole="link" style={s.row} onPress={()=>window.location.assign('/clubs')}>
     <View style={s.icon}><NavigationGlyph kind="matches"/></View><Text style={s.text}>My clubs</Text>

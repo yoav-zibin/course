@@ -50,6 +50,28 @@ test('regular and club sessions stay separate in one browser',async({page,reques
   await page.screenshot({path:info.outputPath('clubs-account-menu.png')});
 });
 
+test('an existing member opens Clubs seamlessly and can sign out independently',async({page,request})=>{
+  const regular=await regularUser(request,'Regular player');
+  const club=await createUser(request,'Returning member');
+  await regularLogin(page,regular);
+  await page.addInitScript(()=>{if(window===window.top)document.cookie='bp-browser=123; Path=/';});
+  let resumed=0;
+  await page.route('**/auth/browser-session/club-signup',route=>{
+    const body=route.request().postDataJSON();
+    expect(body.selected).toBe(regular.id);
+    if (!body.resume) return route.fulfill({body:'null',contentType:'application/json'});
+    ++resumed;
+    return route.fulfill({json:{resumed:{...club,user_id:club.id,is_verified:true}}});
+  });
+  await page.goto('/clubs');
+  await page.getByRole('button',{name:/Returning member/}).click();
+  expect(await page.evaluate(()=>localStorage.getItem('buildplay.clubs.current-account.v1'))).toBe(club.id);
+  await page.getByRole('button',{name:'Sign out of Clubs'}).click();
+  await expect(page.getByRole('button',{name:'Club sign in'})).toBeVisible();
+  expect(await page.evaluate(()=>localStorage.getItem('game-platform.current-account.v1'))).toBe(regular.id);
+  expect(resumed).toBe(1);
+});
+
 for(const destination of ['club','regular'] as const){
   test('create a separate '+destination+' account only after confirming the verified login',async({page,request},info)=>{
     const regular=await regularUser(request,'Regular player');

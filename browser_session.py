@@ -83,18 +83,30 @@ def _save(request, response, browser, account_type):
             raise HTTPException(401)
         now = int(platform._clock().timestamp())
         grants = {k: v for k, v in user.browser_sessions.items() if v > now}
-        if owner == user.id:
-            previous = grants.pop(_digest(origin, binding, token, user), 0)
-            if previous > now + LIFETIME // 2:
-                return {"saved": True}
+        result = {"saved": True}
+        old = _digest(origin, binding, token, user) if owner == user.id else ""
+        previous = grants.pop(old, 0)
+        initial = _initial_club(platform, user, old if previous else "", now)
+        if initial:
+            result["initial_club"] = True
+        if previous > now + LIFETIME // 2:
+            return result
         token = secrets.token_urlsafe(32)
         while len(grants) >= MAX_BROWSERS:
             del grants[min(grants, key=grants.get)]
-        grants[_digest(origin, binding, token, user)] = now + LIFETIME
+        digest = _digest(origin, binding, token, user)
+        if initial:
+            # Bind the one-time continuation to this browser on renewal.
+            browsers = initial["browsers"]
+            if old in browsers:
+                browsers.remove(old)
+            browsers.append(digest)
+            platform._store.put_analytics("club_accounts", user.id, {"entries": {}, "initial": initial})
+        grants[digest] = now + LIFETIME
         platform._store.put_user(replace(user, browser_sessions=grants))
     response.set_cookie(name, f"{user.id}.{token}", max_age=LIFETIME, path="/",
                         secure=secure, httponly=True, samesite="strict")
-    return {"saved": True}
+    return result
 
 
 @router.post("/restore")
@@ -150,6 +162,7 @@ class Signup(BaseModel):
     # A preview only returns a label. Creation requires the same selection
     # and the exact address shown when the player chose to continue.
     selected: str = Field(min_length=1, max_length=128)
+    resume: bool = False
     confirm: str | None = Field(default=None, min_length=1, max_length=254)
 
 
@@ -176,6 +189,43 @@ def verified_email(user):
     return None
 
 
+def _initial_club(platform, user, digest, now):
+    if (user.account_type != "regular" or not user.linked_accounts or user.replaced_by_user_id
+            or user.deletion_requested_at or user.deletion_scheduled_at):
+        return None
+    index = platform._store.get_analytics("club_accounts", user.id) or {}
+    grant = index.get("initial")
+    if not grant or grant["expires"] <= now or index.get("entries"):
+        return None
+    if grant["browsers"] and digest not in grant["browsers"]:
+        return None
+    return grant
+
+
+def _resume_club(platform, user, browser):
+    origin, _, _, binding, _, token = browser
+    digest = _digest(origin, binding, token, user)
+    grant = _initial_club(platform, user, digest, int(platform._clock().timestamp()))
+    if not grant:
+        return None
+    target = platform._store.get_user(grant["target"])
+    if (not target or target.account_type != "club" or target.replaced_by_user_id
+            or target.deletion_requested_at or target.deletion_scheduled_at or len(target.linked_accounts) != 1):
+        return None
+    link = target.linked_accounts[0]
+    # A matching address alone never confers access. Also require the
+    # original account, its browser grant and the unchanged login.
+    if link.kind == "club_review":
+        if not any(a.kind == "review" and a.identifier == link.identifier for a in user.linked_accounts):
+            return None
+    elif link.kind != "club_email" or verified_email(user) != link.identifier:
+        return None
+    grant["browsers"] = [key for key in grant["browsers"] if key != digest and key in user.browser_sessions]
+    row = {"entries": {}, "initial": grant} if grant["browsers"] else {"entries": {}}
+    platform._store.put_analytics("club_accounts", user.id, row)
+    return {"resumed": AuthResponse.of(target)}
+
+
 def _signup(platform, browser, body, source_type):
     from game_platform.clubs import atomic
 
@@ -183,6 +233,10 @@ def _signup(platform, browser, body, source_type):
         selected = _selected(platform, browser, source_type)
         if not selected or selected.id != body.selected:
             return None
+        if source_type == "regular" and body.resume and body.confirm is None:
+            resumed = _resume_club(platform, selected, browser)
+            if resumed:
+                return resumed
         source = platform._resolve_replaced(selected)
         if source.is_tester or source.deletion_requested_at or source.deletion_scheduled_at:
             return None
@@ -190,13 +244,7 @@ def _signup(platform, browser, body, source_type):
         if not email or (source_type == "club" and email in platform._trusted_reporter_contacts):
             return None
         kind = "club_email" if source_type == "regular" else "email"
-        # Never sign in to an existing account or merge. An unissued seat
-        # reserved during the original Clubs split can be activated once.
-        existing = platform._find_by_linked_account(kind, email)
-        if existing and not (kind == "club_email" and existing.account_type == "club"
-                             and len(existing.linked_accounts) == 1
-                             and existing.linked_accounts[0].provider_profile.get("unissued")
-                             and not existing.deletion_requested_at and not existing.replaced_by_user_id):
+        if platform._find_by_linked_account(kind, email):
             return None
         if body.confirm is None:
             return {"login": email}

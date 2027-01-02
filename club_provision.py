@@ -3,7 +3,7 @@
 from dataclasses import replace
 
 from game_platform import clubs
-from game_platform.browser_session import verified_email
+from game_platform.browser_session import LIFETIME, verified_email
 from game_platform.club_play import require
 from game_platform.models import LinkedAccount
 from game_platform.query_store import MOVE_ADAPTER
@@ -29,8 +29,7 @@ def provision_next(platform, slug):
     else:
         email = verified_email(source) or ""
         require(email, "No verified email for this membership.")
-        link = LinkedAccount(kind="club_email", identifier=email, linked_at=platform.now(),
-                             provider_profile={"unissued": True})
+        link = LinkedAccount(kind="club_email", identifier=email, linked_at=platform.now())
     require(not platform._find_by_linked_account(link.kind, link.identifier), "Clubs login already in use.")
     own = {"entries": {}}
     changed = {}
@@ -60,7 +59,13 @@ def provision_next(platform, slug):
         if club["events"] and getattr(store, "scalable", False):
             clubs.play.queue(platform, club["id"], platform.now())
     store.put_analytics("club_accounts", target.id, own)
-    for uid in (source.id, *source.replaced_user_ids):
+    # The original browsers can initialize the new login once each. When
+    # no browser grant survives, reserve just the first signed-in browser.
+    now = int(platform.now().timestamp())
+    browsers = [key for key, expiry in source.browser_sessions.items() if expiry > now]
+    initial = dict(target=target.id, browsers=browsers, expires=now + LIFETIME)
+    store.put_analytics("club_accounts", source.id, {"entries": {}, "initial": initial})
+    for uid in source.replaced_user_ids:
         store.put_analytics("club_accounts", uid, {"entries": {}})
     return {"provisioned": 1}
 

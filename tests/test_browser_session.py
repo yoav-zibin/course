@@ -156,3 +156,50 @@ def test_only_independently_verified_addresses_can_be_used_for_signup():
     assert verified_email(replace(user, linked_accounts=(verified,))) == address
     invitation = replace(login, kind="club_email", identifier=address, provider_profile={"invitation_only": True})
     assert verified_email(replace(user, account_type="club", linked_accounts=(invitation,))) is None
+
+
+@pytest.mark.parametrize("query", [False, True])
+@pytest.mark.parametrize("saved", [False, True])
+def test_pre_split_sessions_can_initialize_only_their_own_clubs_once(query, saved):
+    from game_platform import clubs
+    from game_platform.models import LinkedAccount
+    from game_platform.tests.test_clubs import scoped_api, setup_club
+
+    api = scoped_api(query)
+    uid, _, _ = setup_club(api)
+    store = api.platform._store
+    login = LinkedAccount(kind="email", identifier="legacy@example.com", linked_at=api.platform.now())
+    user = replace(api.platform.get_user(uid), account_type="regular", linked_accounts=(login,))
+    store.put_user(user)
+    club = clubs.lookup(store, "game-night")
+    member, = club["members"].values()
+    member.pop("account_type")
+    clubs.save(store, club)
+    auth = {"X-User-Id": uid, "X-User-Password": user.password}
+    path = BASE + "club-signup"
+    body = {"selected": uid, "resume": True}
+
+    def browser(letter):
+        client = TestClient(api.client.app, base_url=ORIGIN, headers=HEADERS)
+        client.cookies.set("__Host-bp-browser", letter * 32)
+        return client
+
+    old = [browser("a"), browser("b")] if saved else []
+    for client in old:
+        assert client.post(BASE+"save", headers=auth).json() == {"saved": True}
+    assert api.ok("POST", "/admin/club-invitations/game-night/provision") == {"provisioned": 1}
+    seat, = clubs.lookup(store, "game-night")["members"].values()
+    assert seat["uid"] != uid
+    for client in old or [browser("c")]:
+        assert client.post(BASE+"save", headers=auth).json()["initial_club"]
+        assert client.post(path, json={"selected": uid}).json() is None
+        assert client.post(path, json={**body, "selected": "other"}).json() is None
+        fresh = browser("d")
+        assert fresh.post(BASE+"save", headers=auth).json() == {"saved": True}
+        assert fresh.post(path, json=body).json() is None
+        account = client.post(path, json=body).json()["resumed"]
+        assert account["user_id"] == seat["uid"] and account["account_type"] == "club"
+        assert account["password"] != user.password
+        assert client.post(path, json=body).json() is None
+        assert client.post(BASE+"restore").json()["id"] == uid
+    assert "initial" not in (store.get_analytics("club_accounts", uid) or {})

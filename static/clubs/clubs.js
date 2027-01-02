@@ -82,7 +82,15 @@ async function signupOffer() {
     if (!document.cookie?.includes('bp-browser=')) return;
     const selected=await storage.getItem('game-platform.current-account.v1');
     if (!selected || selected==='visitor') return;
-    const data=await session('club-signup',{selected});
+    // An empty saved list also records an explicit sign-out. Only the
+    // first visit from a pre-split browser can initialize its club login.
+    const resume=await storage.getItem(accountsKey)==null;
+    const data=await session('club-signup',{selected,resume});
+    if (resume && data?.resumed && await storage.getItem(accountsKey)==null &&
+        await storage.getItem('game-platform.current-account.v1')===selected) {
+      await saveLogin(data.resumed);
+      return;
+    }
     return data?.login ? {selected,login:data.login} : undefined;
   } catch { /* Manual sign-in stays available when cookies are disabled. */ }
 }
@@ -115,8 +123,8 @@ async function saveLogin(auth) {
   await storage.setItem(accountsKey,JSON.stringify([...others,user]));
   await storage.setItem(currentKey,user.id);
   await storage.setItem('buildplay.clubs.available','1');
+  await storage.removeItem('buildplay.clubs.pending.v1');
   await saveBrowser(user,true);
-
 }
 
 async function acceptClub() {
@@ -526,7 +534,11 @@ function restoreManageDraft(form,saved,focused) {
 async function refresh({quiet=false, keepPlayDraft=false, background=quiet}={}) {
   if (ownerKey) return;
   const current=++sequence, requestedTab=tab;
-  const active=await login();
+  let active=await login();
+  if (!active && current===sequence) {
+    signup=await signupOffer();
+    active=await login();
+  }
   const changed=account?.id!==active?.id;
   if (current!==sequence) return;
   if (changed) {club=null; postingManage=null; modal.close(); history=[]; tab='Home'; gameFilter='all'; app.innerHTML='';}
@@ -534,10 +546,6 @@ async function refresh({quiet=false, keepPlayDraft=false, background=quiet}={}) 
   if (account) {
     signup=null;
     if (changed) await saveBrowser(account,false);
-  } else {
-    const offer=await signupOffer();
-    if (current!==sequence) return;
-    signup=offer;
   }
   if (current!==sequence) return;
   $('#login').innerHTML=btn(account ? account.display_name+' ▾' : 'Club sign in','account')+portal;
