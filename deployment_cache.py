@@ -58,6 +58,8 @@ def prepare(config_path, revision):
         # Construction runs the normal schema diagnostic. No writer, HTTP server,
         # notification delivery, translation provider or game worker is started.
         platform = GamePlatform(store=store)
+        # Release historical version metadata before building the published catalog.
+        store.clear_cache()
         with tempfile.TemporaryDirectory(dir=path.parent) as staging:
             pending = Path(staging) / "cache.zip"
             with ZipFile(pending, "w") as archive:
