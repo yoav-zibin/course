@@ -15,12 +15,15 @@ async function loginAs(page:Page,user:any){
   },user);
 }
 
+// The account button renders before the signed-in club list and landing art.
+function waitForClubLanding(page:Page){
+  return page.locator('main .hero img').evaluate((image:HTMLImageElement)=>image.decode());
+}
+
 test('regular and club sessions stay separate in one browser',async({page,request},info)=>{
   const regular=await regularUser(request,'Regular player');
   await regularLogin(page,regular);
-  // The account button renders before the signed-in club list and landing art.
-  const landingReady=()=>page.locator('main .hero img').evaluate((image:HTMLImageElement)=>image.decode());
-  await page.goto('/clubs').then(landingReady);
+  await page.goto('/clubs').then(()=>waitForClubLanding(page));
   await expect(page.getByRole('button',{name:'Club sign in'})).toBeVisible();
   await page.screenshot({path:info.outputPath('clubs-signed-out.png')});
   await page.getByRole('button',{name:'Create a club'}).click();
@@ -38,7 +41,7 @@ test('regular and club sessions stay separate in one browser',async({page,reques
   await showFully(clubs);
   await page.screenshot({path:info.outputPath('portal-my-clubs.png')});
   const account=page.getByRole('button',{name:/Club only/});
-  await clubs.click().then(landingReady);
+  await clubs.click().then(()=>waitForClubLanding(page));
   await expect(account).toBeVisible();
   await expect(account).toBeInViewport({ratio:1});
   await page.screenshot({path:info.outputPath('clubs-signed-in.png')});
@@ -96,18 +99,26 @@ for(const destination of ['club','regular'] as const){
       await route.fulfill({json:{account:{...target,is_verified:true,user_id:target.id,email:login,
         linked_accounts:[{kind:toClub?'club_email':'email',identifier:login}]}}});
     });
-    await page.goto(toClub?'/clubs':'/portal');
-    if(toClub)await page.getByRole('button',{name:'Create a club'}).click();
     const choice=page.getByRole('button',{name:'Use '+login,exact:true});
-    await expect(choice).toBeVisible();
+    // The gallery reads controls before taking the screenshot. Finish each
+    // transition before the interaction's automatic checkpoint.
+    if(toClub){
+      await page.goto('/clubs').then(()=>waitForClubLanding(page));
+      await page.getByRole('button',{name:'Create a club'}).click().then(()=>expect(choice).toBeVisible());
+    }else{
+      await page.goto('/portal').then(()=>expect(choice).toBeVisible());
+    }
+    await expect(choice).toBeInViewport({ratio:1});
     expect(confirmations).toBe(0);
     await page.screenshot({path:info.outputPath(destination+'-signup-offer.png')});
-    await choice.click();
-    if(toClub)await expect(page.getByLabel('Club name')).toBeVisible();
-    else await expect(page.getByRole('button',{name:'Menu',exact:true})).toBeVisible();
+    const next=toClub?page.getByLabel('Club name'):page.getByRole('button',{name:'Menu',exact:true});
+    await choice.click().then(()=>toClub?expect(next).toBeVisible():waitForAccountCatalog(page));
+    await expect(next).toBeVisible();
+    await expect(next).toBeInViewport({ratio:1});
     expect(confirmations).toBe(1);
     expect(await page.evaluate(()=>['game-platform','buildplay.clubs'].map(prefix=>
       localStorage.getItem(prefix+'.current-account.v1')))).toEqual([regular.id,club.id]);
+    await page.screenshot({path:info.outputPath(destination+'-signup-complete.png')});
   });
 }
 
