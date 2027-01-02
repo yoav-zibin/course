@@ -1,5 +1,6 @@
 """Disposable Portal server backed by a real Firestore emulator and a manual clock."""
 
+import asyncio
 import datetime as dt
 import json
 import os
@@ -109,6 +110,21 @@ def serve():
     app = create_app(platform, game_builder_api_key="disposable-tournament-test",
                      auth_config=AuthConfig(email=EmailAuthConfig(provider="resend")),
                      email_sender=inbox)
+
+    # Keep a clock tick atomic with respect to browser notification writes.
+    # Emulator contention can otherwise leave the tournament job leased until
+    # after the manual clock stops, even though no due jobs remain.
+    clock_lock = asyncio.Lock()
+
+    @app.middleware("http")
+    async def serialize_notifications(request, call_next):
+        path = request.url.path
+        if request.method == "POST" and (
+            path == "/__tournament/clock" or path.startswith("/users/me/notifications/")
+        ):
+            async with clock_lock:
+                return await call_next(request)
+        return await call_next(request)
 
     @app.get("/__tournament/email/{recipient}")
     def email_code(recipient: str):
