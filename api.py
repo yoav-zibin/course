@@ -233,15 +233,17 @@ def _get_caller_id(
 CallerId = Annotated[str, Depends(_get_caller_id)]
 
 
-def _get_user_or_none(
+async def _get_user_or_none(
     platform: Platform,
     request: Request,
     x_user_id: Annotated[str | None, Header()] = None,
     x_user_password: Annotated[str | None, Header()] = None,
 ) -> User | None:
     """Read public data anonymously unless the credentials verify."""
+    if x_user_id is None or x_user_password is None:
+        return None
     try:
-        return _get_authenticated_user(platform, request, x_user_id, x_user_password)
+        return await run_in_threadpool(_get_authenticated_user, platform, request, x_user_id, x_user_password)
     except AccountDeletionInProgressError:
         raise
     except UnauthorizedError:
@@ -251,13 +253,7 @@ def _get_user_or_none(
 OptionalUser = Annotated[User | None, Depends(_get_user_or_none)]
 
 
-def _get_caller_id_or_none(
-    platform: Platform,
-    request: Request,
-    x_user_id: Annotated[str | None, Header()] = None,
-    x_user_password: Annotated[str | None, Header()] = None,
-) -> str | None:
-    user = _get_user_or_none(platform, request, x_user_id, x_user_password)
+async def _get_caller_id_or_none(user: OptionalUser) -> str | None:
     return user.id if user else None
 
 
@@ -1338,22 +1334,25 @@ def _auth_config_of(request: Request) -> AuthConfig:
 
 
 @auth_router.get("/config")
-def auth_config(request: Request) -> AuthConfigOut:
+async def auth_config(request: Request) -> AuthConfigOut:
     """Which login methods the website should offer. Public information."""
     config = _auth_config_of(request)
+    providers = []
+    for name in oauth_providers.PROVIDER_ORDER:
+        provider = config.oauth.get(name)
+        if provider is None or not provider.client_id:
+            continue
+        # Apple readiness includes parsing a key and signing a token.
+        if name == "apple" and not await run_in_threadpool(oauth_providers.apple_configured, provider):
+            continue
+        providers.append(name)
     return AuthConfigOut(
         google_client_id=config.google.client_id,
         google_redirect_origins=list(config.google.redirect_origins),
         phone_login_enabled=config.sms.provider != "log",
         phone_call_enabled=config.sms.provider == "verify" or (config.sms.provider == "twilio" and config.sms.twilio_voice_enabled),
         email_login_enabled=config.email.provider != "log",
-        oauth_providers=[
-            name
-            for name in oauth_providers.PROVIDER_ORDER
-            if (provider_config := config.oauth.get(name)) is not None
-            and provider_config.client_id
-            and (name != "apple" or oauth_providers.apple_configured(provider_config))
-        ],
+        oauth_providers=providers,
     )
 
 
