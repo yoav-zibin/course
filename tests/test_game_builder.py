@@ -2548,6 +2548,7 @@ def test_trusted_game_resume_rechecks_decision_and_reporter_at_publication():
     assert jobs.claim(identifier) is None
     assert resume() == "running"
     row = jobs.claim(identifier)
+    assert row is not None
     assert row["delegated_by"] == user.id and row["approved_game_change"]
     jobs.update(row, stage="play_tests", submission_id="submission", reviewed_hash="hash")
     submission = {"id": "submission", "inputs_hash": "hash", "game_id": "one"}
