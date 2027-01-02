@@ -211,7 +211,8 @@ def reviewed_report(row):
         stage = "declined"
     elif status == "handling" and row.get("released_at"):
         stage = "released"
-    elif status in ("open", "escalated") and authorization.get("decision") == "approved":
+    elif (status in ("open", "escalated") and authorization.get("decision") == "approved"
+          and not awaiting_decision(row)):
         stage = "approved"
     return {"score": None, "score_rationale": "", "changes_summary": "", "automatic": False,
             "authorization": None, "released_at": None, "release_commit": None, "rolled_out_at": None,
@@ -411,6 +412,11 @@ def awaiting_decision(row):
     return row["status"] == "escalated" and (
         not decision or bool(requested_at and
             dt.datetime.fromisoformat(decision["decided_at"]) < dt.datetime.fromisoformat(requested_at)))
+
+
+def approval_scope(thread):
+    return {"repository": "yoav-zibin/course", "branch": "main", "thread_id": str(thread),
+            "api_origin": ["https", "buildplay.fun", 443]}
 
 
 def pending_approvals(store):
@@ -1087,8 +1093,7 @@ def make_router(platform_dependency, automation_dependency, caller_dependency):
         now = utc_now()
         updated = platform._store.set_bug_report_status(identifier, {"decision": choice.decision,
             "reporter_user_id": row.get("reporter_user_id"), "decided_at": now, "expected_status": "escalated",
-            "scope": {"repository": "yoav-zibin/course", "branch": "main", "thread_id": str(scope),
-                      "api_origin": ["https", "buildplay.fun", 443]}, "expected_updated_at": choice.version},
+            "scope": approval_scope(scope), "expected_updated_at": choice.version},
             changed_by="portal-approver:" + user.id, now=now)
         if updated is None:
             raise HTTPException(409, "This proposal is no longer pending")

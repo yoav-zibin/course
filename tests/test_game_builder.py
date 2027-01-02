@@ -2514,6 +2514,50 @@ def test_revision_cases_enforce_total_limit_with_extra_examples():
         game_builder.revision_cases(existing, generated)
 
 
+def test_trusted_game_resume_rechecks_decision_and_reporter_at_publication():
+    import uuid
+    from game_platform.bug_reports import approval_scope, reviewed_report
+    from game_platform.config import BugReportConfig
+
+    store = query_store("approved_resume")
+    user = ScalablePlatform(store=store).create_user(display_name="Builder")
+    settings = BugReportConfig(feedback_approval_thread=uuid.uuid4())
+    jobs = ReportBuild(store)
+    identifier = "a" * 32
+    header = store.ref("bug_reports", identifier)
+    decision = {"decision": "approved", "reporter_user_id": user.id, "decided_at": "2027-01-02T01:00:00Z",
+                "scope": approval_scope(settings.feedback_approval_thread)}
+    report = {"id": identifier, "reporter_user_id": user.id, "updated_at": "v2", "status": "escalated",
+              "game_approval": True, "game_id": "one", "approval_question": "Add seats?",
+              "approval_requested_at": "2027-01-02T00:00:00Z", "authorization": decision}
+
+    def resume(**changes):
+        store.raw_put(header, {**report, **changes})
+        return jobs.poll(identifier, "v2", approve_game=True, delegate_game=True, settings=settings)["stage"]
+
+    assert resume() == "failed"
+    store.put_user(replace(user, trusted_reporter=True))
+    assert jobs.poll(identifier, "v2", delegate_game=True, settings=settings)["stage"] == "failed"
+    assert resume(automatic=True) == "failed"
+    assert resume(game_approval=False) == "failed"
+    assert resume(authorization={**decision, "scope": approval_scope(uuid.uuid4())}) == "failed"
+    assert resume(authorization={**decision, "reporter_user_id": "other"}) == "failed"
+    assert resume(authorization={**decision, "decision": "declined"}) == "failed"
+    assert resume(approval_requested_at="2027-01-02T02:00:00Z") == "failed"
+    assert reviewed_report(store.raw_get(header))["workflow_stage"] == "awaiting_approval"
+    assert jobs.claim(identifier) is None
+    assert resume() == "running"
+    row = jobs.claim(identifier)
+    assert row["delegated_by"] == user.id and row["approved_game_change"]
+    jobs.update(row, stage="play_tests", submission_id="submission", reviewed_hash="hash")
+    submission = {"id": "submission", "inputs_hash": "hash", "game_id": "one"}
+    with store.atomic():
+        assert jobs.publication_job(identifier, submission, settings=settings)["delegated_by"] == user.id
+    store.put_user(replace(user, trusted_reporter=False))
+    with pytest.raises(ValueError, match="Trusted game access"), store.atomic():
+        jobs.publication_job(identifier, submission, settings=settings)
+
+
 def test_later_trust_cannot_auto_approve_an_earlier_build_proposal():
     store = query_store("proposal_scope")
     platform = ScalablePlatform(store=store)

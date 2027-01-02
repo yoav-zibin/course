@@ -1182,6 +1182,16 @@ def investigate(state, config, job, row, evidence, api):
     # This is the worker's durable job input, never a client-supplied report field.
     delegated = bool(eligible and evidence.get("delegated_by") == row["reporter_user_id"]
                      and evidence.get("version") == row["updated_at"])
+    # Approval creates a new report version. Re-establish the trusted manual
+    # handoff from this version's decision, never from an older queue entry.
+    if (eligible and row["status"] == "escalated" and row.get("game_approval")
+            and row.get("game_id") and not row.get("platform_proposal")
+            and row.get("approval_requested_at") and row.get("approval_question")
+            and policy["explicitly_authorized"] and policy.get("database_authorization") == "approved"
+            and evidence.get("version") == row["updated_at"]):
+        delegated = True
+        evidence = {**evidence, "build_verification":
+                    "Verify the published version and the approved game change on the live website."}
     retry_build = (evidence.get("retry_build") is True and job["source"] == "followup"
                    and evidence.get("version") == row["updated_at"])
     if delegated:

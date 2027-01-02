@@ -1270,6 +1270,26 @@ def test_game_approval_handoff_preserves_the_question(worker, tmp_path, approved
     assert ("investigate the approval handoff" in result["investigation"]) is approved
 
 
+@pytest.mark.parametrize("trusted", [True, False])
+def test_current_game_decision_resumes_only_trusted_manual_delegation(worker, tmp_path, monkeypatch, trusted):
+    now = "2027-01-02T10:00:00Z"
+    row = {"id": "a" * 32, "updated_at": now, "status": "escalated", "game_approval": True,
+           "game_id": "selected", "reporter_user_id": "reporter", "approval_question": "Add seats?",
+           "approval_requested_at": now, "authorization": {"decision": "approved", "decided_at": now}}
+    policy = {"preauthorized": trusted, "authorization_declined": False, "authorization_pending": False,
+              "explicitly_authorized": True, "database_authorization": "approved"}
+    monkeypatch.setattr(worker.review, "authorizations", lambda *_: {})
+    monkeypatch.setattr(worker.review, "with_review_policy", lambda *_: {"_review_policy": policy})
+    api = Mock()
+    api.request.return_value = {"stage": "ready", "message": "Published.", "version": now,
+                                "game_id": "selected", "published_game_version": 7}
+    saved = worker.investigate(tmp_path, {}, {"source": "submission"}, row, {"version": now}, api)
+    assert api.request.call_args.kwargs["body"] == {
+        "version": now, "approve_game": True, **({"delegate_game": True} if trusted else {})}
+    assert saved.get("delegated_by") == ("reporter" if trusted else None)
+    assert saved["result"]["state"] == ("pending" if trusted else "closed")
+
+
 @pytest.mark.parametrize("build_message", ["Updated.", "x" * 4000])
 def test_approved_game_stays_isolated_and_a_decline_never_invokes_an_agent(
         worker, tmp_path, monkeypatch, build_message):

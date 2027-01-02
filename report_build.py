@@ -111,12 +111,25 @@ class ReportBuild:
             self.store.raw_put(ref, row)
             return row
 
-    def trusted_reporter(self, report, settings):
+    @staticmethod
+    def approved_game(report, settings):
+        from game_platform.bug_reports import approval_scope, awaiting_decision
+        decision = report.get("authorization") or {}
+        thread = settings and settings.feedback_approval_thread
+        return bool(thread and report["status"] == "escalated" and report.get("game_id")
+                    and report.get("game_approval") and not report.get("platform_proposal")
+                    and report.get("approval_question") and report.get("approval_requested_at")
+                    and decision.get("decision") == "approved" and decision.get("decided_at")
+                    and decision.get("reporter_user_id") == report.get("reporter_user_id")
+                    and decision.get("scope") == approval_scope(thread)
+                    and not awaiting_decision(report))
+
+    def trusted_reporter(self, report, settings, *, approved_game_change=False):
         from game_platform.bug_reports import can_review_feedback
         identifier = report.get("reporter_user_id")
         if (settings is None or not identifier or report.get("automatic")
                 or (report.get("authorization") or {}).get("decision") == "declined"
-                or report.get("status") == "escalated"):
+                or (report.get("status") == "escalated" and not approved_game_change)):
             return None
         user = self.store.get_user(identifier)
         return identifier if can_review_feedback(user, settings) and user.id == identifier else None
@@ -128,7 +141,9 @@ class ReportBuild:
             report = self.store.raw_get(header)
             if not current(report, version):
                 return {"stage": "superseded"}
-            delegated_by = self.trusted_reporter(report, settings) if delegate_game else None
+            approved = approve_game and self.approved_game(report, settings)
+            delegated_by = self.trusted_reporter(
+                report, settings, approved_game_change=approved) if delegate_game else None
             if delegate_game and not delegated_by:
                 return {"stage": "failed", "message": "This request no longer has trusted game access."}
             result = self.store.raw_get(header.collection("body").document("build-result"))
@@ -150,9 +165,7 @@ class ReportBuild:
                        "read_only": bool(report.get("automatic") or not report.get("reporter_user_id"))}
                 if delegated_by:
                     row["delegated_by"] = delegated_by
-                if (approve_game and row["game_id"] and report.get("game_approval")
-                        and report["status"] == "escalated"
-                        and (report.get("authorization") or {}).get("decision") == "approved"):
+                if approved:
                     row["approved_game_change"] = True
                 self.store.raw_put(job, row)
             return {"stage": "running"}
@@ -240,7 +253,9 @@ class ReportBuild:
                 or job.get("reviewed_hash") != submission["inputs_hash"]
                 or job.get("reviewed_lease") != job["lease"]):
             raise ValueError("The reviewed submission no longer belongs to an active Build request.")
-        if job.get("delegated_by") and self.trusted_reporter(report, settings) != job["delegated_by"]:
+        approved = job.get("approved_game_change") and self.approved_game(report, settings)
+        if job.get("delegated_by") and self.trusted_reporter(
+                report, settings, approved_game_change=approved) != job["delegated_by"]:
             raise ValueError("Trusted game access changed during review.")
         if target is None and (not report.get("draft_name")
                                or normalized(report["draft_name"]) != normalized(submission["game_name"])):
