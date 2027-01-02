@@ -977,7 +977,9 @@ def test_build_waits_for_pointer_worker_without_reauthoring(api, pointer_edit, m
         assert jobs.claim(identifier) is None
         with monkeypatch.context() as clock:
             clock.setattr(report_build.time, "time", lambda: job["lease_until"] + 1)
-            return jobs.claim(identifier)
+            claimed = jobs.claim(identifier)
+            assert claimed is not None
+            return claimed
 
     game_builder.run_turn(agent, platform, jobs, reclaim())
     assert not reviewed and authored == [True]
@@ -986,6 +988,7 @@ def test_build_waits_for_pointer_worker_without_reauthoring(api, pointer_edit, m
     app.dependency_overrides[browser.worker_identity] = lambda: "42"
     assert api.client.get(base + "/queue?pointer_only=true").json()["submissions"] == staged
     path = base + "/jobs/" + submission_id
+    candidate = None
     if outcome != "missing_worker":
         candidate = api.client.get(path).json()
         assert candidate["pointer_scenarios"] == scenarios
@@ -996,6 +999,7 @@ def test_build_waits_for_pointer_worker_without_reauthoring(api, pointer_edit, m
     if outcome in {"missing_worker", "stalled_worker"}:
         claimed["pointer_wait"]["deadline"] = 0
     else:
+        assert candidate is not None
         report = {"inputs_hash": candidate["inputs_hash"], "seed": browser.SEED, "runs": [], "replays": [],
                   "pointer_runs": [{"project": project, "scenario": 0,
                                     "points": [{"step": 0, "point": [30, 20], "hit": True, "passed": True}]}
