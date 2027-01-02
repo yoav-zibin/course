@@ -1,7 +1,10 @@
+import asyncio
 import json
 import re
 import threading
 from pathlib import Path
+
+import pytest
 
 from game_platform.json_file_store import JsonFileStore
 from game_platform.store import InMemoryStore
@@ -64,6 +67,27 @@ def test_create_and_get_a_guest_user(api: Api) -> None:
         "message_previews_enabled": None,
         "notifications_enabled": None, "notification_prompt_seen": None, "notification_reminder_after_ms": None,
     }
+
+
+def test_optional_profile_auth_requires_both_headers_for_owner_fields(api: Api, monkeypatch) -> None:
+    user = api.new_user("Owner")
+    password = api.passwords_by_user_id[user]
+    url = f"/users/{user}"
+    authenticate = api.platform.authenticate
+
+    def check_credentials(*, user_id, password):
+        assert user_id is not None and password is not None
+        with pytest.raises(RuntimeError, match="no running event loop"):
+            asyncio.get_running_loop()
+        return authenticate(user_id=user_id, password=password)
+
+    monkeypatch.setattr(api.platform, "authenticate", check_credentials)
+    for headers in ({}, {"X-User-Id": user}, {"X-User-Password": password},
+                    {"X-User-Id": user, "X-User-Password": "incorrect"}):
+        response = api.client.get(url, headers=headers)
+        assert response.status_code == 200
+        assert response.json()["token_balance"] is None
+    assert api.ok("GET", url, as_user=user)["token_balance"] is not None
 
 
 def test_guest_signup_retries_firestore_abort_and_records_one_signup(monkeypatch):
