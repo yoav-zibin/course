@@ -820,6 +820,32 @@ class PointerPending(Exception):
     """Release the author and continue the same tested submission on a later lease."""
 
 
+def interrupted_edit(platform, row):
+    """Recover the draft and play cursor of a reclaimed, trusted edit, never its review."""
+    if (row.get("stage") != "play_tests" or not row.get("submission_id") or not row.get("game_id")
+            or not row.get("delegated_by") or row.get("read_only") or row.get("pointer_wait")):
+        return None
+    store = platform._store
+    submission = game_traces.submission_by_id(store, row["submission_id"])
+    if (not submission or not submission.get("defer_publication") or submission.get("pointer_scenarios_required")
+            or submission.get("build_id") != row["id"] or submission.get("game_id") != row["game_id"]):
+        return None
+    try:
+        game_traces._require_current_edit_base(store, submission, row["game_id"])
+    except ConflictError:
+        return None
+    target = platform.find_game_by_id(row["game_id"])
+    if target is None:
+        return None
+    candidate = game_traces.load_submission_body(store, submission)
+    if digest(candidate) != submission["inputs_hash"]:
+        return None
+    original, _ = merge_update(target, GameUpdate())
+    before = original.model_dump()
+    patch = {k: v for k, v in candidate.items() if k in DELEGATED_FIELDS and before.get(k) != v}
+    return (submission, patch) if patch else None
+
+
 def resume_pointer_submission(store, row):
     wait = row["pointer_wait"]
     identifier = row["submission_id"]
@@ -1304,6 +1330,14 @@ class BuildAgent:
         guided_restarts = {}
         accepted_play_events = 0
         draft = {}
+        interrupted = interrupted_edit(platform, row)
+        if interrupted:
+            _, draft = interrupted
+            context["resumed_edit"] = {
+                "saved_fields": sorted(draft),
+                "instructions": "A worker stopped during play. Inspect the saved draft, lock the mechanics "
+                                "again and submit it to continue testing. A changed package starts new tests.",
+            }
         saved_batch = None
         last_error = ""
         rehearsal = None
@@ -1677,6 +1711,12 @@ class BuildAgent:
                                                  lambda: review_input(draft["declarative_ui"],
                                                                       draft["images"][0]["svg"], snapshots))
                         team.require_repair(candidate)
+                        # Only the host's exact prior package can use its durable
+                        # play progress. It still needs fresh independent review.
+                        if (interrupted and not pointer_scenarios
+                                and digest(candidate) == interrupted[0]["inputs_hash"]):
+                            tested = {"submission_id": interrupted[0]["id"]}
+                            trace_build(row, "play_resumed")
                         check_play_size = not game_id and bool(team.plan)
                         pending_submission = body
                         guided_restarts.clear()

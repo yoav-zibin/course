@@ -869,6 +869,41 @@ def pointer_edit(api, monkeypatch):
     return game, body, scenarios
 
 
+def test_interrupted_trusted_edit_continues_only_its_own_play(api, pointer_edit, monkeypatch):
+    from game_platform import game_builder
+
+    game, body, _ = pointer_edit
+    platform = api.client.app.state.platform
+    identifier = "b" * 32
+    receipt = api.ok("POST", "/game-test/submissions", json={
+        "game_name": body.name, "body": body.model_dump(), "build_id": identifier, "defer_publication": True})
+    row = {"id": identifier, "stage": "play_tests", "submission_id": receipt["submission_id"],
+           "delegated_by": "trusted", "game_id": game.id, "title": body.name}
+    for changes in ({"delegated_by": None}, {"read_only": True}, {"game_id": "other"},
+                    {"id": "c" * 32}, {"stage": "designing"}, {"pointer_wait": {"pending": True}}):
+        assert game_builder.interrupted_edit(platform, {**row, **changes}) is None
+
+    agent = game_builder.BuildAgent("builder", "http://127.0.0.1")
+    played = []
+
+    def play(tested, args):
+        played.append(tested["submission_id"])
+        return {"status": "playing", "scenario": 1, "scenario_count": 3}
+
+    def respond(instructions, prompt, *, call_tool, **kwargs):
+        assert "description" in json.loads(prompt)["resumed_edit"]["saved_fields"]
+        assert call_tool("test_game_draft", {})["scenario"] == 1
+        return json.dumps({"outcome": "clarification", "message": "Which description?"})
+
+    monkeypatch.setattr(agent, "respond", respond)
+    monkeypatch.setattr(agent, "play_events", play)
+    monkeypatch.setattr(agent, "play_suggested", lambda *a, **kw: {"status": "playing", "scenario": 1})
+    monkeypatch.setattr(agent, "stage_tests", lambda *a, **kw: pytest.fail("Restaged identical candidate"))
+    agent.author(row, [{"role": "user", "text": "Correct the description."}], platform,
+                 lambda *a, **kw: None, lambda *a: pytest.fail("Published without review"))
+    assert played == [receipt["submission_id"]]
+
+
 def test_requested_pointer_scenarios_gate_only_the_bound_deferred_edit(api, pointer_edit):
     from game_platform import game_browser_audit as browser, ui_authoring
 
