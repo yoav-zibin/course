@@ -9,16 +9,16 @@ from game_platform.models import LinkedAccount
 from game_platform.query_store import MOVE_ADAPTER
 
 
-def provision(platform, uid):
-    """Give existing memberships their own ID without changing the regular login."""
-    return clubs.atomic(platform, lambda: _provision(platform, uid))
-
-
-def _provision(platform, uid):
+def provision_next(platform, slug):
+    """Handle one pre-split member per transaction. Never accept a target user."""
     store = platform._store
+    club = clubs.lookup(store, slug)
+    pending = [row for row in club["members"].values() if not row.get("account_type")]
+    if not pending:
+        return {"provisioned": 0}
+    uid = pending[0]["uid"]
     source = platform.get_user(uid)
-    if source.account_type != "regular" or not clubs.mine(store, source):
-        return None
+    require(source.account_type == "regular" and slug in clubs.mine(store, source), "Membership changed.")
     require(source.id == uid and not source.deletion_requested_at and not source.deletion_scheduled_at,
             "Account changed.")
     if source.is_tester:
@@ -27,7 +27,7 @@ def _provision(platform, uid):
         link = LinkedAccount(kind="club_review", identifier=review.identifier, linked_at=platform.now())
         email = ""
     else:
-        email = verified_email(source)
+        email = verified_email(source) or ""
         require(email, "No verified email for this membership.")
         link = LinkedAccount(kind="club_email", identifier=email, linked_at=platform.now(),
                              provider_profile={"unissued": True})
@@ -62,7 +62,7 @@ def _provision(platform, uid):
     store.put_analytics("club_accounts", target.id, own)
     for uid in (source.id, *source.replaced_user_ids):
         store.put_analytics("club_accounts", uid, {"entries": {}})
-    return target.id
+    return {"provisioned": 1}
 
 
 def _move_seat(platform, match, source, target):

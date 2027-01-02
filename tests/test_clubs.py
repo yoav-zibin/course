@@ -674,7 +674,6 @@ def test_club_email_is_a_separate_identity_and_challenge(query):
 @pytest.mark.parametrize("query", [False, True])
 def test_existing_memberships_get_separate_club_ids_without_user_action(query):
     from dataclasses import replace
-    from game_platform import club_provision
     from game_platform.models import LinkedAccount
 
     api = scoped_api(query)
@@ -698,10 +697,12 @@ def test_existing_memberships_get_separate_club_ids_without_user_action(query):
     assert api.request("GET", f"/matches/{mid}/previous-opponents", as_user=owner).status_code == 404
     assert api.request("POST", f"/matches/{mid}/invite-opponent", as_user=owner,
                        json={"user_id": bob}).status_code == 404
-    new = club_provision.provision(api.platform, owner)
+    path = "/admin/club-invitations/game-night/provision"
+    assert api.client.post(path).status_code == 401
+    assert api.ok("POST", path) == {"provisioned": 1}
+    new = clubs.lookup(store, "game-night")["members"][member]["uid"]
     assert new and new != owner
-    assert club_provision.provision(api.platform, owner) is None
-    assert club_provision.provision(api.platform, new) is None
+    assert api.ok("POST", path) == {"provisioned": 0}
     target = api.platform.get_user(new)
     assert target.account_type == "club" and target.password != old.password
     api.passwords_by_user_id[new] = target.password
@@ -714,3 +715,26 @@ def test_existing_memberships_get_separate_club_ids_without_user_action(query):
     assert api.request("GET", "/matches/"+mid, as_user=owner).status_code == 404
     match = store.get_match(mid)
     assert match and match.moves[0].made_by_user_id == new
+
+
+def test_provisioned_review_members_keep_their_club_only_roles(api, monkeypatch):
+    from dataclasses import replace
+    from game_platform import review_accounts
+    from game_platform.models import LinkedAccount
+
+    uid, _, _ = setup_club(api)
+    store = api.platform._store
+    club = clubs.lookup(store, "game-night")
+    member = read(api, uid)["member"]
+    club["members"][member].pop("account_type")
+    clubs.save(store, club)
+    link = LinkedAccount(kind="review", identifier="dot1", linked_at=api.platform.now())
+    store.put_user(replace(api.platform.get_user(uid), account_type="regular", linked_accounts=(link,)))
+    assert api.ok("POST", "/admin/club-invitations/game-night/provision") == {"provisioned": 1}
+    monkeypatch.setattr(review_accounts, "identify", lambda _: "dot1")
+    account = api.ok("POST", ROOT+"/auth/email/start", json={"email": "fixture"+review_accounts.DOMAIN})
+    assert account["user_id"] != uid and account["account_type"] == "club"
+    assert api.platform.review_player("dot1").id == uid
+    api.passwords_by_user_id[account["user_id"]] = account["password"]
+    assert read(api, account["user_id"])["role"] == "owner"
+    assert api.request("GET", "/auth/me", as_user=account["user_id"]).status_code == 403

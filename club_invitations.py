@@ -154,6 +154,11 @@ def make_router(platform_dep, admin_dep, site_origin):
     def activity(slug: str, platform=Depends(platform_dep)):
         return clubs.atomic(platform, lambda: report(platform, slug))
 
+    @router.post("/admin/club-invitations/{slug}/provision", dependencies=[Depends(admin_dep)])
+    def provision(slug: str, platform=Depends(platform_dep)):
+        from game_platform.club_provision import provision_next
+        return clubs.atomic(platform, lambda: provision_next(platform, slug))
+
     @router.post("/admin/club-invitations/{slug}/games", dependencies=[Depends(admin_dep)])
     def add_game(slug: str, body: AddGame, platform=Depends(platform_dep)):
         """Extend a prepared club without replacing its invitation or signing in as the owner."""
