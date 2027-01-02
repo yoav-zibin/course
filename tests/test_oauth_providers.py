@@ -1,5 +1,6 @@
 """Tests for the generic OAuth provider framework and email magic links."""
 
+import asyncio
 import base64
 import json
 import re
@@ -690,6 +691,20 @@ def _apple_config():
     from cryptography.fernet import Fernet
     return OAuthProviderConfig(client_id="example-service", team_id="example-team", key_id="test-key",
                                private_key=_throwaway_apple_key(), grant_encryption_key=Fernet.generate_key().decode())
+
+
+def test_auth_config_rechecks_apple_in_a_worker(monkeypatch):
+    api = _oauth_api(apple=_apple_config())
+    readiness = iter([True, False])
+
+    def check(config):
+        with pytest.raises(RuntimeError, match="no running event loop"):
+            asyncio.get_running_loop()
+        return next(readiness)
+
+    monkeypatch.setattr(oauth_providers, "apple_configured", check)
+    assert api.ok("GET", "/auth/config")["oauth_providers"] == ["apple"]
+    assert api.ok("GET", "/auth/config")["oauth_providers"] == []
 
 
 def test_apple_partial_config_never_offers_login():
