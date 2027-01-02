@@ -352,7 +352,11 @@ def _settlement_checks(logic, target, result, seed):
         recipients = [pid for pid in humans if pid in winners] or humans
         share, remainder = divmod(pot, len(recipients))
         expected = {pid: share + (i < remainder) for i, pid in enumerate(recipients)}
-        if replay.get("payouts") != expected:
+        # Existing games may explicitly record a zero for human non-winners.
+        # Compare every human balance and reject any extra payee, even at zero.
+        actual = replay.get("payouts")
+        if (not isinstance(actual, dict) or actual.keys() - set(humans)
+                or any(actual.get(pid, 0) != expected.get(pid, 0) for pid in humans)):
             raise ValueError("Use standard platform settlement for the terminal outcome. "
                              "Keep in-game scores separate and omit custom payouts.")
         probes.append({"pot": pot, "human_seats": [i for i, pid in enumerate(roster) if pid in humans],

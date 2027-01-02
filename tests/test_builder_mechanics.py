@@ -138,6 +138,17 @@ def test_edge_action_identity_includes_setup_queries_actor_and_move(draft, cases
     assert other["evidence"][2]["target_key"] != key
 
 
+def test_terminal_replay_accepts_explicit_zero_for_other_humans(draft, cases):
+    draft["server_code"] = draft["server_code"].replace(
+        "payouts:payout(s,ctx)",
+        "payouts:{...Object.fromEntries(ctx.players.filter(p=>p.kind==='human').map(p=>[p.id,0])),"
+        "...payout(s,ctx)}")
+    assert "Object.fromEntries" in draft["server_code"]
+    report = verify(draft, CHECKLIST, cases)
+    assert report["ok"], report
+    assert report["evidence"][2]["settlement_checks"][0]["payouts_by_seat"] == [101, 0]
+
+
 def test_terminal_replay_rejects_a_diverted_balance_even_when_totals_match(draft, cases):
     draft["server_code"] = draft["server_code"].replace(
         "payouts:payout(s,ctx)", "payouts:{[ctx.players[1].id]:ctx.pot}")
