@@ -53,38 +53,57 @@ test('regular and club sessions stay separate in one browser',async({page,reques
   await page.screenshot({path:info.outputPath('clubs-account-menu.png')});
 });
 
-test('an existing member opens Clubs seamlessly and can sign out independently',async({page,request})=>{
+test('an existing member opens Clubs seamlessly and can sign out independently',async({page,request},info)=>{
   const regular=await regularUser(request,'Regular player');
   const club=await createUser(request,'Returning member');
+  const email='member@example.com';
   const slug='private-'+crypto.randomUUID();
   const created=await request.post('/api/clubs',{
     headers:{'X-User-Id':club.id,'X-User-Password':club.password},
     data:{slug,name:'Members only',privacy:'private'},
   });
   expect(created.ok()).toBeTruthy();
-  await regularLogin(page,regular);
-  await page.addInitScript(()=>{if(window===window.top)document.cookie='bp-browser=123; Path=/';});
+  // Seed only the landing page. Reapplying the regular login on the private
+  // club's sign-out reload would hide an accidental logout from BuildPlay.
+  await page.addInitScript(account=>{
+    if(window!==window.top || location.pathname!=='/clubs')return;
+    localStorage.setItem('game-platform.accounts.v1',JSON.stringify([account]));
+    localStorage.setItem('game-platform.current-account.v1',account.id);
+    document.cookie='bp-browser=123; Path=/';
+  },regular);
   let resumed=0;
   await page.route('**/auth/browser-session/club-signup',route=>{
     const body=route.request().postDataJSON();
     expect(body.selected).toBe(regular.id);
     if (!body.resume) return route.fulfill({body:'null',contentType:'application/json'});
     ++resumed;
-    return route.fulfill({json:{resumed:{...club,user_id:club.id,is_verified:true}}});
+    return route.fulfill({json:{resumed:{...club,user_id:club.id,is_verified:true,email,
+      linked_accounts:[{kind:'club_email',identifier:email}]}}});
   });
-  await page.goto('/clubs');
-  await page.getByRole('link',{name:/Members only/}).click();
-  await expect(page.getByRole('navigation',{name:'Club sections'})).toBeVisible();
-  await page.getByRole('button',{name:/Returning member/}).click();
+  const membership=page.getByRole('link',{name:/Members only/});
+  const dialog=page.getByRole('dialog');
+  const signOut=dialog.getByRole('button',{name:'Sign out of Clubs'});
+  const signIn=page.getByRole('button',{name:'Sign in with email'});
+  await page.goto('/clubs').then(()=>waitForClubLanding(page));
+  await expect(membership).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('clubs-resumed-membership.png')});
+  await membership.click().then(()=>expect(page.getByRole('navigation',{name:'Club sections'})).toBeVisible());
+  await page.getByRole('button',{name:/Returning member/}).click().then(()=>expect(signOut).toBeVisible());
   expect(await page.evaluate(()=>localStorage.getItem('buildplay.clubs.current-account.v1'))).toBe(club.id);
-  await page.getByRole('button',{name:'Sign out of Clubs'}).click();
+  await expect(dialog.getByText(email,{exact:true})).toBeInViewport({ratio:1});
+  await expect(signOut).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('clubs-resumed-account.png')});
+  // The header changes before the private club request finishes on reload.
+  await signOut.click().then(()=>expect(page.getByRole('heading',{name:'Signed out of Clubs'})).toBeVisible());
   await expect(page.getByRole('button',{name:'Club sign in'})).toBeVisible();
   await expect(page).toHaveURL('/clubs/'+slug);
-  await expect(page.getByRole('heading',{name:'Signed out of Clubs'})).toBeVisible();
   await expect(page.getByText('Members only')).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Try again'})).toHaveCount(0);
-  await page.getByRole('button',{name:'Sign in with email'}).click();
-  await expect(page.getByRole('dialog').getByLabel('Email')).toBeVisible();
+  await expect(signIn).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('clubs-private-signed-out.png')});
+  await signIn.click().then(()=>expect(dialog.getByLabel('Email')).toBeVisible());
+  await expect(dialog.getByRole('button',{name:'Send code'})).toBeInViewport({ratio:1});
+  await page.screenshot({path:info.outputPath('clubs-private-sign-in.png')});
   expect(await page.evaluate(()=>localStorage.getItem('game-platform.current-account.v1'))).toBe(regular.id);
   expect(resumed).toBe(1);
 });

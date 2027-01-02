@@ -1300,6 +1300,12 @@ test('random chat needs both players and keeps safety controls available',async(
   await expect(button('Call again')).toBeInViewport({ratio:1});
   await page.screenshot({path:test.info().outputPath('mutual-chat-call-history.png')});
   await button('Conversation options').click();
+  // The two menus look similar enough for the gallery to merge them.
+  // Keep the active consent controls before revoking permission.
+  await expect(button('Turn off chat')).toBeInViewport({ratio:1});
+  await expect(button('Report abuse')).toBeInViewport({ratio:1});
+  await expect(button('Block')).toBeInViewport({ratio:1});
+  await page.screenshot({path:test.info().outputPath('mutual-chat-safety-controls.png')});
   await button('Turn off chat').click();
   await expect(page.getByRole('dialog').getByRole('button',{name:'Allow chat'})).toBeVisible();
   await button('Close dialog').click();
